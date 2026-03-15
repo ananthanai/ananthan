@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">My Counter App</string>
+    <string name="title_detail">Counter Details</string>
+
+    <!-- Main Activity -->
+    <string name="counter_default">Count: 0</string>
+    <string name="counter_label">Count: %d</string>
+    <string name="button_increment">+</string>
+    <string name="button_decrement">−</string>
+    <string name="button_reset">Reset</string>
+    <string name="button_details">View Details</string>
+
+    <!-- Detail Activity -->
+    <string name="detail_count_label">Current Count: %d</string>
+    <string name="detail_message_zero">Start counting by pressing the + button!</string>
+    <string name="detail_message_low">Good start! You\'ve reached %d. Keep going!</string>
+    <string name="detail_message_medium">Nice progress! %d is a solid number!</string>
+    <string name="detail_message_high">Impressive! You\'ve reached %d. You\'re on a roll!</string>
+</resources>
