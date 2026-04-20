@@ -1,34 +1,38 @@
 package com.example.myapp
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.myapp.data.HealthDatabase
+import com.example.myapp.data.HealthReport
+import com.example.myapp.repository.HealthRepository
+import kotlinx.coroutines.launch
 
-class MainViewModel : ViewModel() {
+class HealthViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val _counter = MutableLiveData(0)
-    val counter: LiveData<Int> = _counter
+    private val repository: HealthRepository
+    val allReports: LiveData<List<HealthReport>>
 
-    private val _message = MutableLiveData("")
-    val message: LiveData<String> = _message
-
-    fun increment() {
-        _counter.value = (_counter.value ?: 0) + 1
+    init {
+        val dao = HealthDatabase.getDatabase(application).healthDao()
+        repository = HealthRepository(dao)
+        allReports = repository.allReports
     }
 
-    fun decrement() {
-        val current = _counter.value ?: 0
-        if (current > 0) {
-            _counter.value = current - 1
-        } else {
-            _message.value = "Counter cannot go below zero!"
-            _message.value = ""
+    fun insertReport(report: HealthReport) {
+        viewModelScope.launch {
+            repository.insert(report)
         }
     }
 
-    fun reset() {
-        _counter.value = 0
-        _message.value = "Counter has been reset."
-        _message.value = ""
+    fun deleteReport(report: HealthReport) {
+        viewModelScope.launch {
+            repository.delete(report)
+        }
     }
+
+    suspend fun getLatestReport(): HealthReport? = repository.getLatestReport()
+
+    suspend fun getReportById(id: Int): HealthReport? = repository.getReportById(id)
 }
